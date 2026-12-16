@@ -433,6 +433,11 @@ h1{font:900 clamp(42px,11vw,62px)/1.12 system-ui;letter-spacing:-.05em;margin:8p
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3c6-4 10 5 17 0v12c-7 5-11-4-17 0"/></svg>
 <span>AVMAP Wrapped 2026<small>Cerca il tuo nome e scarica la storia</small></span>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a class="button" href="http://urlr.me/pqsvmJ">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3c6-4 10 5 17 0v12c-7 5-11-4-17 0"/></svg>
+<span>Convenzioni AVMAP<small>Le nostre convenzioni</small></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+	
 <a class="button social" href="https://www.instagram.com/avmap.running/">
 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".6"/></svg>
 <span>Instagram<small>@avmap.running</small></span>
@@ -442,6 +447,7 @@ h1{font:900 clamp(42px,11vw,62px)/1.12 system-ui;letter-spacing:-.05em;margin:8p
 (async function(){
  const nav=document.querySelector('.button-stack');
  const icons={
+  convenzioni:'M3 3h9l9 9-9 9-9-9Z M7 7h.1',
   calendario:'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18 M8 15h1m5 0h1',
   classifica:'M3 21V10h6v11 M9 21V4h6v17 M15 21v-8h6v8H3',
   documento:'M5 3h10l4 4v14H5z M9 11h6m-6 4h6',
@@ -449,10 +455,10 @@ h1{font:900 clamp(42px,11vw,62px)/1.12 system-ui;letter-spacing:-.05em;margin:8p
   link:'M10 14l4-4 M8 11l-3 3a4 4 0 0 0 6 6l3-3 M16 13l3-3a4 4 0 0 0-6-6l-3 3'
  };
  function iconFor(title,url){
-   if(url.hostname==='www.instagram.com'||url.hostname==='instagram.com')return nav.children[1].firstElementChild.cloneNode(true);
+   if(url.hostname==='www.instagram.com'||url.hostname==='instagram.com')return nav.querySelector(".social").firstElementChild.cloneNode(true);
    const svg=nav.children[0].firstElementChild.cloneNode(true);
    if(/wrapped/i.test(title))return svg;
-   const key=/calendario|agenda/i.test(title)?'calendario':/classific|risultati/i.test(title)?'classifica':/regolamento|document/i.test(title)?'documento':url.protocol==='mailto:'?'email':'link';
+   const key=/convenzion/i.test(title)?'convenzioni':/calendario|agenda/i.test(title)?'calendario':/classific|risultati/i.test(title)?'classifica':/regolamento|document/i.test(title)?'documento':url.protocol==='mailto:'?'email':'link';
    svg.querySelector('path').setAttribute('d',icons[key]);
    return svg;
  }
@@ -463,13 +469,13 @@ h1{font:900 clamp(42px,11vw,62px)/1.12 system-ui;letter-spacing:-.05em;margin:8p
   for(const raw of (await response.text()).split(/\r?\n/)){
    const line=raw.trim();
    if(!line||line.startsWith('#'))continue;
-   const [title,href,subtitle]=line.split('|').map(s=>s.trim());
+   const [title,href,subtitle,color=""]=line.split('|').map(s=>s.trim());
    if(!title||!href)continue;
    let url;
    try{url=new URL(href)}catch{continue}
    if(!['https:','http:','mailto:','tel:'].includes(url.protocol))continue;
    const a=document.createElement('a'), label=document.createElement('span');
-   a.className=links.childElementCount?'button social':'button';
+   a.className=(color.toLowerCase()==='giallo'||(!links.childElementCount&&color.toLowerCase()!=='blu'))?'button':'button social';
    a.href=url.href;
    label.textContent=title;
    if(subtitle){const small=document.createElement('small');small.textContent=subtitle;label.append(small)}
@@ -477,7 +483,7 @@ h1{font:900 clamp(42px,11vw,62px)/1.12 system-ui;letter-spacing:-.05em;margin:8p
    links.append(a);
   }
   if(links.childElementCount)nav.replaceChildren(links);
- }catch{ /* Senza rete restano disponibili i due pulsanti originali. */ }
+ }catch{ /* Senza rete restano disponibili i tre pulsanti originali. */ }
 })();
 </script>
 </body></html>

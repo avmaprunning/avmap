@@ -1,6 +1,5 @@
-# Un pulsante per riga. Il primo è giallo. La descrizione è facoltativa.
-# Titolo | URL | Descrizione
-# Per nascondere una riga, metti # all’inizio.
+# Titolo | URL | Descrizione facoltativa | Colore facoltativo (giallo o blu)
+# Il primo è giallo, gli altri blu. Per nascondere una riga, anteponi #.
 AVMAP Wrapped 2026 | https://script.google.com/macros/s/AKfycbzQ-tRjIceW9kEKZE8_lvbjGsZ0fkoRFGuATOkMrRTPjbgdlz48-oG2TUx2PEri1uY1LA/exec | Cerca il tuo nome e scarica la storia
+Convenzioni AVMAP | http://urlr.me/pqsvmJ | Le nostre convenzioni | giallo
 Instagram | https://www.instagram.com/avmap.running/ | @avmap.running
-# Calendario gare 2027 | https://example.org/calendario | Scopri le prossime gare
